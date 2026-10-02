@@ -19,7 +19,7 @@ const commonFeatureRouter = require("./routes/common/feature-routes");
 //create a separate file for this and then import/use that file here
 
 mongoose
-  .connect("mongodb+srv://kalaburagitech:Kalaburagi@cluster0.46oqlcl.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
+  .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/ecommerce")
   .then(() => console.log("MongoDB connected"))
   .catch((error) => console.log(error));
 
@@ -27,6 +27,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://ecommerce-frontend-taupe-nu.vercel.app"
 ];
 
